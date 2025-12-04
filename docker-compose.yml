@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Service 1: The Web Page
+  frontend:
+    build: ./app
+    ports:
+      - "8089:80"
+    restart: always
+    depends_on:
+      - backend
+
+  # Service 2: The API
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    restart: on-failure
+    depends_on:
+      - database
+
+  # Service 3: The Database
+  database:
+    image: redis:alpine
+    volumes:
+      - db-data:/data
+
+# Persistent Volume (The Challenge Requirement)
+volumes:
+  db-data:
